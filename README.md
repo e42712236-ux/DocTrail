@@ -2,19 +2,24 @@
 
 **Catch broken links before readers do.** DocTrail checks local links, images and heading anchors across a repository. It compares filenames letter by letter, even on Windows.
 
-[Quick start](#quick-start) · [Reading a report](#reading-a-report) · [Automation](#automation) · [MIT license](LICENSE)
+**[Download Windows x64 (.exe)](https://github.com/e42712236-ux/DocTrail/releases/download/v1.0.0/DocTrail-1.0.0-Windows-x64-Setup.exe)** · [Quick start](#quick-start) · [Reading a report](#reading-a-report) · [Automation](#automation) · [MIT license](LICENSE)
 
 ## See it in action
 
-A README points to `Logo.png`. The file on disk is named `logo.png`. Both names may work on your laptop, but a case-sensitive server only accepts one.
+A link to `Logo.svg` can work on Windows even when the file is named `logo.svg`. On a case-sensitive server, the image disappears. Try this case and a broken heading link in a temporary folder. No changes are made to your project.
+
+After [installing the Python dependency](#run-from-source), run the [demo](demo.py) from the project directory.
 
 ```console
-$ python doctrail.py demo
-README.md:1 [case] Logo.png -> logo.png
-1 documents, 1 local links, 1 issues
+$ python demo.py
+README.md:1 [case] Logo.svg -> logo.svg
+README.md:3 [anchor] #setp -> setup
+After fixes: 0 issues
 ```
 
-Change the Markdown link and run the check again. DocTrail leaves your files untouched.
+The demo corrects its own sample and checks it again. DocTrail itself only reports findings.
+
+**Try it on your docs.** If a link works on GitHub but DocTrail flags it, [share a minimal example](https://github.com/e42712236-ux/DocTrail/issues/new) with your OS and the expected result. Please omit private paths.
 
 ## Quick start
 
