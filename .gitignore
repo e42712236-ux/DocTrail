@@ -2,3 +2,7 @@ __pycache__/
 .venv/
 *.pyc
 doctrail.json
+dist/
+build/
+Output/
+*.spec

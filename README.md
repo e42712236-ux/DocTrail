@@ -18,6 +18,14 @@ Change the Markdown link and run the check again. DocTrail leaves your files unt
 
 ## Quick start
 
+### Windows x64
+
+[Download DocTrail 1.0 for Windows](https://github.com/e42712236-ux/DocTrail/releases/tag/v1.0.0) and run the setup executable. No separate Python installation is needed. The installer is unsigned. Compare the SHA-256 hash with the release notes before running it.
+
+Launch **DocTrail** from Start for English or **DocTrail (RU)** for Russian. Choose the root folder of your project, review the findings and select **Save JSON** to export a report. Uninstall through Windows Settings.
+
+### Run from source
+
 Use Python 3.12 or newer. From the extracted project directory, create a virtual environment and activate it.
 
 | Platform | Create | Activate |
@@ -32,7 +40,7 @@ python doctrail.py .
 
 **Check another project** with `python doctrail.py "../my-project"`. Choose the repository root so paths starting with a slash resolve correctly.
 
-**Prefer a window?** Run `python gui.py` with Tkinter installed. The desktop interface is in Russian. Select **Выбрать папку** to scan a folder and **Сохранить JSON** to export the report.
+**Prefer a window?** Run `python gui.py` with Tkinter installed. English is the default. Run `python gui.py --ru` for Russian.
 
 ## Reading a report
 
@@ -69,6 +77,14 @@ The included [GitHub Actions workflow](.github/workflows/check.yml) runs the tes
 - Scans run offline. External URLs, raw HTML attributes, code examples and unresolved reference definitions are skipped.
 - Heading IDs approximate GitHub behavior. Custom HTML anchors, complex formatting and multiline links can affect results or line numbers.
 - Use trusted local folders. Common dependency directories and symbolic links are skipped during discovery.
+
+## Build the Windows installer
+
+Use a Windows x64 virtual environment with the project requirements installed, plus Inno Setup 7 with ISCC on PATH.
+
+    python -m pip install pyinstaller==6.22.3
+    python -m PyInstaller --onedir --windowed --name DocTrail --copy-metadata markdown-it-py --copy-metadata mdurl gui.py
+    ISCC setup.iss
 
 ## Contributing
 
