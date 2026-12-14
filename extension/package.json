@@ -1,0 +1,17 @@
+{
+  "name":"doctrail-check",
+  "displayName":"DocTrail — Markdown Link Checker",
+  "publisher":"e42712236-ux",
+  "version":"1.1.0",
+  "description":"Scan local Markdown links and images for missing targets, wrong filename case and broken heading anchors.",
+  "repository":{"type":"git","url":"https://github.com/e42712236-ux/DocTrail.git"},
+  "license":"MIT",
+  "categories":["Linters"],
+  "engines":{"vscode":"^1.90.0"},
+  "main":"./extension.js",
+  "capabilities":{"untrustedWorkspaces":{"supported":false},"virtualWorkspaces":{"supported":false}},
+  "contributes":{
+    "commands":[{"command":"doctrail.scan","title":"DocTrail: Check Markdown Links"}],
+    "configuration":{"title":"DocTrail","properties":{"doctrail.python":{"type":"string","scope":"machine","default":"","description":"Absolute path to a Python 3.12+ executable. Defaults to python on Windows or python3 elsewhere."}}}
+  }
+}

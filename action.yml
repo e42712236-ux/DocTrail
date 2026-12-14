@@ -1,0 +1,40 @@
+name: DocTrail Markdown Check
+description: Detect broken local Markdown links, paths, images and heading fragments
+branding:
+  icon: link
+  color: green
+inputs:
+  directory:
+    description: Folder under the checked-out workspace to scan
+    required: false
+    default: '.'
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+    - shell: bash
+      env:
+        DOC_ROOT: ${{ inputs.directory }}
+      run: |
+        set -eu
+        cd "$RUNNER_TEMP"
+        tool=$(mktemp -d)
+        python -I -m pip install --disable-pip-version-check --target "$tool" markdown-it-py==4.3.0 mdurl==0.1.2
+        cp "$GITHUB_ACTION_PATH/doctrail_check.py" "$tool/"
+        python -I - "$tool" <<'PY'
+        import os, sys, json
+        from pathlib import Path
+        sys.path.insert(0,sys.argv[1])
+        from doctrail_check import scan
+        base = Path(os.environ["GITHUB_WORKSPACE"]).resolve()
+        root = (base / os.environ["DOC_ROOT"]).resolve()
+        if not root.is_relative_to(base):
+            sys.exit("Directory must be inside the workspace")
+        result = scan(root)
+        for row in result["issues"]:
+            print("Finding " + json.dumps(row))
+        print(f"{result['files']} files, {result['links']} links, {len(result['issues'])} findings")
+        sys.exit(int(bool(result["issues"])))
+        PY

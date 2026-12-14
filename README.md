@@ -23,6 +23,15 @@ The demo corrects its own sample and checks it again. DocTrail itself only repor
 
 ## Quick start
 
+### VS Code and CLI · 1.1
+
+Get the VSIX and wheel from [GitHub Releases](https://github.com/e42712236-ux/DocTrail/releases). Both require Python 3.12+. The standalone Windows app below remains at 1.0.
+
+- **VS Code** — choose **Extensions → … → Install from VSIX**, open a trusted local folder and run **DocTrail: Check Markdown Links**. See the [extension guide](extension/README.md).
+- **Python** — from the download folder, run `python -m pip install doctrail_check-1.1.0-py3-none-any.whl`. Then run `doctrail-check .` inside your project. The unrelated PyPI package named `doctrail` is a different tool.
+
+To build the extension from source, install the Python requirements, run `python build_extension.py`, enter the extension directory and run `npx @vscode/vsce package --no-dependencies`.
+
 ### Windows x64
 
 [Download DocTrail 1.0 for Windows](https://github.com/e42712236-ux/DocTrail/releases/tag/v1.0.0) and run the setup executable. No separate Python installation is needed. The installer is unsigned. Compare the SHA-256 hash with the release notes before running it.
@@ -61,6 +70,25 @@ python doctrail.py .
 A suggestion identifies one path component or heading slug. Review it before editing.
 
 ## Automation
+
+Save this as a workflow in your repository. The [composite action](action.yml) uses Linux and installs its pinned Markdown dependencies in a temporary directory. Scanning is offline. Set the optional directory to a subfolder if needed.
+
+```yaml
+name: Check documentation
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: e42712236-ux/DocTrail@v1.1.0
+        with:
+          directory: .
+```
+
+For machine-readable output from a source checkout
 
 ```sh
 python doctrail.py . --json > report.json

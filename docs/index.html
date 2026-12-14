@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DocTrail · Offline Markdown link checker</title>
+<meta name="description" content="Find broken Markdown links, missing images and filename case mismatches. Run DocTrail locally in Windows, VS Code, Python or GitHub Actions.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7ef;color:#112f35;font:17px/1.6 system-ui}main{max-width:1160px;margin:auto;padding:0 5%}header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:24px 0;border-bottom:1px solid #c9d6d2}strong{font-size:23px;letter-spacing:-1px}a{color:inherit;text-underline-offset:4px}section{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;padding:9% 0}h1{font-size:clamp(42px,5.6vw,72px);line-height:1.04;letter-spacing:-.06em;margin:20px 0}p{color:#405c60}small{font:600 13px monospace;letter-spacing:.06em}button,.cta{cursor:pointer;border:none;border-radius:9px;font:600 15px system-ui;display:inline-block;background:#136451;color:white;padding:15px 20px;text-decoration:none}.cta:hover,button:hover{filter:brightness(1.12)}aside{background:#102c38;color:#f5fbfb;border-radius:20px;padding:7%;box-shadow:0 25px 48px #123c381a;min-width:0}aside small{color:#85e6c6}pre,code{font:14px/1.8 monospace;white-space:pre-wrap;overflow-wrap:anywhere}pre{padding:20px 0;border-block:1px solid #37505b}em{color:#ffbf88;font-style:normal}aside button{background:#8af0cb;color:#102c38}#status{min-height:84px;font:14px/1.7 monospace;white-space:pre-line;margin-bottom:12px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}article{background:white;border:1px solid #dae1d9;padding:22px;border-radius:14px}h2{font-size:32px;letter-spacing:-1px}h3{margin:0}footer{margin:52px 0 24px;border-top:1px solid #c9d6d2;padding-top:20px;font-size:14px}a:focus-visible,button:focus-visible{outline:3px solid #db8631} @media(max-width:820px){section,.cards{grid-template-columns:1fr;gap:24px}aside{padding:22px}footer{flex-wrap:wrap}}
+</style>
+<main><header><strong>⛰ DocTrail</strong><a href="https://github.com/e42712236-ux/DocTrail">GitHub ↗</a></header>
+<section><div><small>OPEN SOURCE / MIT</small><h1>Catch broken links before readers do.</h1>
+<p>Find missing images, broken headings and filename case mistakes in Markdown. Scan locally, even on Windows. Your files stay on your machine.</p>
+<a class="cta" href="https://github.com/e42712236-ux/DocTrail/releases/download/v1.0.0/DocTrail-1.0.0-Windows-x64-Setup.exe">↓ Windows x64 · 1.0</a>
+<p style="font-size:14px">Unsigned installer · <a href="https://github.com/e42712236-ux/DocTrail/releases/tag/v1.0.0">Verify SHA-256</a></p></div>
+<aside><div class="line"><small>INTERACTIVE EXAMPLE</small><span>README.md</span></div>
+<pre>1   ![Logo](<em id="file">Logo.svg</em>)
+2   # Setup
+3   [Install](<em id="anchor">#setp</em>)</pre>
+<div id="status" aria-live="polite">Line 1 → File on disk is logo.svg
+Line 3 → Heading ID is #setup</div>
+<div class="line"><button id="fix">Fix example</button><small id="count">2 FINDINGS</small></div></aside></section>
+<h2>Check your own project</h2>
+<div class="cards">
+<article><h3>VS Code</h3><p>Install the VSIX, then run <b>DocTrail: Check Markdown Links</b>. Jump to findings in Problems. Requires Python 3.12+.</p><a href="https://github.com/e42712236-ux/DocTrail/releases/latest">Get the extension ↗</a></article>
+<article><h3>Python CLI</h3><p>Install the wheel with pip. Run from your project root to export a JSON report.</p><code>doctrail-check . --json</code><p><a href="https://github.com/e42712236-ux/DocTrail#quick-start">Installation guide ↗</a></p></article>
+<article><h3>GitHub Actions</h3><p>Run a check on pushes and pull requests. Broken local links fail the check and appear in the job log.</p><a href="https://github.com/e42712236-ux/DocTrail#automation">Copy workflow ↗</a></article>
+</div><footer><span>DocTrail · MIT license</span><a href="https://github.com/e42712236-ux/DocTrail/issues/new">Report a false positive ↗</a></footer></main>
+<script>
+let fixed=false;
+const put=(id,v)=>document.getElementById(id).textContent=v;
+document.getElementById('fix').onclick=()=>{
+ fixed=!fixed;
+ put('file',fixed?'logo.svg':'Logo.svg');
+ put('anchor',fixed?'#setup':'#setp');
+ put('status',fixed?'Both links resolve in this example.':'Line 1 → File on disk is logo.svg\nLine 3 → Heading ID is #setup');
+ put('count',fixed?'0 FINDINGS':'2 FINDINGS');
+ put('fix',fixed?'Reset example':'Fix example');
+};
+</script></html>

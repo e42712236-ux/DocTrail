@@ -6,3 +6,6 @@ dist/
 build/
 Output/
 *.spec
+*.egg-info/
+extension/check.pyz
+*.vsix
