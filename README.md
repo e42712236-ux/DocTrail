@@ -25,7 +25,9 @@ The demo corrects its own sample and checks it again. DocTrail itself only repor
 
 ### VS Code and CLI · 1.1
 
-Get the VSIX and wheel from [GitHub Releases](https://github.com/e42712236-ux/DocTrail/releases). Both require Python 3.12+. The standalone Windows app below remains at 1.0.
+[Project site](https://e42712236-ux.github.io/DocTrail/) · [VSIX](https://e42712236-ux.github.io/DocTrail/downloads/doctrail-check-1.1.0.vsix) · [Python wheel](https://e42712236-ux.github.io/DocTrail/downloads/doctrail_check-1.1.0-py3-none-any.whl) · [SHA-256](https://e42712236-ux.github.io/DocTrail/downloads/SHA256SUMS.txt)
+
+Download the VSIX or the Python wheel above. Both require Python 3.12+. The standalone Windows app below remains at 1.0.
 
 - **VS Code** — choose **Extensions → … → Install from VSIX**, open a trusted local folder and run **DocTrail: Check Markdown Links**. See the [extension guide](extension/README.md).
 - **Python** — from the download folder, run `python -m pip install doctrail_check-1.1.0-py3-none-any.whl`. Then run `doctrail-check .` inside your project. The unrelated PyPI package named `doctrail` is a different tool.
